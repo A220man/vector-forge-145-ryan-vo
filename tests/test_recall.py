@@ -131,3 +131,45 @@ async def test_recall_valid_budgets_accepted():
                 json={"bank_id": "budget-ok-bank", "query": "budget check", "budget": budget},
             )
             assert response.status_code == 200, f"budget {budget} should be accepted"
+
+
+@pytest.mark.asyncio
+async def test_recall_invalid_limit_returns_400():
+    """A limit outside positive integer range is rejected with 400."""
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        await client.post(
+            "/v1/banks/limit-bank/retain",
+            json={"bank_id": "limit-bank", "items": [{"text": "anything"}]},
+        )
+        # Test limit = 0 (accepted by FastAPI as int, rejected by our validation)
+        response = await client.post(
+            "/v1/banks/limit-bank/recall",
+            json={"bank_id": "limit-bank", "query": "anything", "limit": 0},
+        )
+        assert response.status_code == 400
+        assert "limit must be a positive integer" in response.json()["detail"]
+        # Test limit = -1 (accepted by FastAPI as int, rejected by our validation)
+        response = await client.post(
+            "/v1/banks/limit-bank/recall",
+            json={"bank_id": "limit-bank", "query": "anything", "limit": -1},
+        )
+        assert response.status_code == 400
+        assert "limit must be a positive integer" in response.json()["detail"]
+
+
+@pytest.mark.asyncio
+async def test_recall_valid_limits_accepted():
+    """limit=1 and other positive integers are accepted."""
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        await client.post(
+            "/v1/banks/limit-ok-bank/retain",
+            json={"bank_id": "limit-ok-bank", "items": [{"text": "budget check"}]},
+        )
+        for limit in (1, 5, 10, 50):
+            response = await client.post(
+                "/v1/banks/limit-ok-bank/recall",
+                json={"bank_id": "limit-ok-bank", "query": "budget check", "limit": limit},
+            )
+            assert response.status_code == 200, f"limit {limit} should be accepted"

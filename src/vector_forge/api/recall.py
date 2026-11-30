@@ -21,4 +21,9 @@ async def recall_memories(bank_id: str, request: RecallRequest):
             status_code=400,
             detail=f"budget must be one of {sorted(VALID_BUDGETS)}, got {request.budget!r}",
         )
+    if not isinstance(request.limit, int) or request.limit < 1:
+        raise HTTPException(
+            status_code=400,
+            detail=f"limit must be a positive integer, got {request.limit!r}",
+        )
     return await memory_storage.recall(request)

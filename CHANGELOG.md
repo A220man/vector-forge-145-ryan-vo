@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.7.1 — work-in-progress checkpoint
+
+### Added
+- Recall endpoint now validates `limit` parameter: must be a positive integer (rejected with HTTP 400 otherwise)
+- Added test coverage for limit validation: `test_recall_invalid_limit_returns_400`, `test_recall_valid_limits_accepted`
+
 ## 1.7.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -7,17 +17,6 @@ Partial code published for continued development. Known issues: STATUS.md.
 ## 1.6.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.6.0 — work-in-progress checkpoint
-
-### Fixed
-- Recall with an empty or whitespace-only query now returns zero results instead of every stored memory at score 0.0 (false-positive matches).
-- Recall rejects a `budget` outside low/medium/high with HTTP 400 instead of silently accepting it.
-
-### Changed
-- `VALID_BUDGETS` constant added to `vector_forge.models.memory`; budget validation enforced in the recall endpoint.
-- Removed unused `typing.Optional` import in `engine/cross_encoder.py` so `ruff check .` is clean.
-
 
 ## 1.5.0 — work-in-progress checkpoint
 
@@ -30,8 +29,6 @@ Partial code published for continued development. Known issues: STATUS.md.
 ## 1.3.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
-
-# Changelog
 
 ## [1.2.0] - 2026-11-08
 
@@ -66,4 +63,3 @@ Partial code published for continued development. Known issues: STATUS.md.
 - FastAPI application skeleton
 - Health check endpoint
 - Basic test setup
-
