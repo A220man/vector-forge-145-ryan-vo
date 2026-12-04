@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "recall-query-budget-hardening",
+  "current_feature": "bank-stats-endpoint",
   "features": [
     {
       "id": "core-api-skeleton",
@@ -111,6 +111,23 @@
       ],
       "tests": [
         "tests/test_recall.py"
+      ]
+    },
+    {
+      "id": "bank-stats-endpoint",
+      "title": "Bank Statistics Endpoint",
+      "status": "done",
+      "acceptance": [
+        "GET /v1/banks/{bank_id}/stats returns bank_id and memory_count",
+        "Empty bank reports memory_count 0",
+        "Count reflects retained items"
+      ],
+      "implementation": [
+        "src/vector_forge/api/stats.py",
+        "src/vector_forge/main.py"
+      ],
+      "tests": [
+        "tests/test_stats.py"
       ]
     }
   ]

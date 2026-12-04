@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.0 — work-in-progress checkpoint
+
+### Added
+- Bank statistics endpoint: GET /v1/banks/{bank_id}/stats returns bank_id and memory_count
+- Wired stats router into the FastAPI app
+- Test coverage: tests/test_stats.py (empty bank and post-retain count)
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
