@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-recall-query-budget-hardening
+bank-stats-endpoint
 
 ## Roadmap
 
@@ -87,4 +87,17 @@ Acceptance:
 Implementation: `src/vector_forge/storage/memory.py`, `src/vector_forge/api/recall.py`, `src/vector_forge/models/memory.py`
 
 Tests: `tests/test_recall.py`
+
+### bank-stats-endpoint — Bank Statistics Endpoint
+
+Status: done
+
+Acceptance:
+- GET /v1/banks/{bank_id}/stats returns bank_id and memory_count
+- Empty bank reports memory_count 0
+- Count reflects retained items
+
+Implementation: `src/vector_forge/api/stats.py`, `src/vector_forge/main.py`
+
+Tests: `tests/test_stats.py`
 

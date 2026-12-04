@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 
 from vector_forge.api.recall import router as recall_router
+from vector_forge.api.stats import router as stats_router
 from vector_forge.api.retain import router as retain_router
 
 app = FastAPI(
@@ -13,6 +14,7 @@ app = FastAPI(
 
 app.include_router(retain_router)
 app.include_router(recall_router)
+app.include_router(stats_router)
 
 
 @app.get("/healthz")
