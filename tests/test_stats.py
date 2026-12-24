@@ -36,3 +36,13 @@ async def test_stats_after_retain():
     data = response.json()
     assert data["bank_id"] == "stats-bank"
     assert data["memory_count"] == 2
+
+@pytest.mark.asyncio
+async def test_stats_whitespace_bank_id_rejected():
+    """A whitespace-only bank_id is rejected with HTTP 400."""
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        response = await client.get("/v1/banks/   /stats")
+    assert response.status_code == 400
+    data = response.json()
+    assert "bank_id must not be empty or whitespace-only" in data["detail"]
