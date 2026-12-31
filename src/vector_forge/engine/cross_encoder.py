@@ -24,6 +24,11 @@ class _CohereCompatibleRerankClient:
         """
         Convert a rerank response into a mapping of original index -> score.
 
+        Real-world response shapes tolerated (in priority order):
+          1. {scores: [float, ...], indices: [int, ...]}   (array shape, highest priority)
+          2. {results: [{"index": int, "relevance_score": float}, ...]}
+          3. {results: [{"index": int, "score": float}, ...]}  (score alias)
+
         Returns an empty dict if the response cannot be parsed.
         Skips out-of-range indices instead of crashing.
         """
